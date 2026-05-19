@@ -23,8 +23,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="Pug.Application.ServiceModel" Version="2.1.0" />
 		<PackageReference Include="Pug.Application.Data.Extensions" Version="1.0.0" />
+		<PackageReference Include="Pug.Application.Security.Abstractions" Version="3.1.0" />
 	</ItemGroup>
 
 	<ItemGroup>
