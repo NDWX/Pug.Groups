@@ -1,0 +1,13 @@
+# Agent OS Standards Index
+
+dotnet:
+  authorization:
+    description: Authorization placement (domain layer, not API), package selection, ResourceQualifiers vs NounQualifier, SecurityOperations constants
+  data-access-framework:
+    description: Which Pug.Application.Data.* package to use per layer and key types for session-based data access
+  layer-dependencies:
+    description: Which projects may reference which — one-directional dependency rules across all layers
+  multi-targeting:
+    description: Target framework selection per layer — abstractions on netstandard2.0, implementation on net6.0+
+  project-layers:
+    description: Project naming convention, each layer's responsibility, and when to add a new project
