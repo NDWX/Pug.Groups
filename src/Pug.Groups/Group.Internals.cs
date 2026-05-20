@@ -1,7 +1,5 @@
-﻿using Pug.Application.Data;
-using Pug.Application.Data.Extensions;
+﻿using Pug.Application.Data.Extensions;
 using Pug.Application.Security;
-using Pug.Effable;
 using Pug.Groups.Common;
 using Pug.Groups.Models;
 

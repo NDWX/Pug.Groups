@@ -1,6 +1,8 @@
 # Agent OS Standards Index
 
 dotnet:
+  csproj-attributes:
+    description: Required .csproj attributes (Product, Title, PackageTags), RootNamespace rule, and attributes to omit
   authorization:
     description: Authorization placement (domain layer, not API), package selection, ResourceQualifiers vs NounQualifier, SecurityOperations constants
   data-access-framework:

@@ -6,10 +6,9 @@ Uses `Pug.Application.Security` / `Pug.Application.Security.Abstractions`.
 
 | Context | Package |
 |---|---|
-| Domain service implementation | `Pug.Application.Security` (full) |
-| API / abstraction layers | `Pug.Application.Security.Abstractions` |
+| All layers | `Pug.Application.Security.Abstractions` |
 
-`WebApi` and other consumer-facing layers reference only `Pug.Application.Security.Abstractions` so host applications can supply their own `ISecurityManager` implementation.
+All projects reference only `Pug.Application.Security.Abstractions` so host applications can supply their own `ISecurityManager` implementation.
 
 ## Where authorization is enforced
 

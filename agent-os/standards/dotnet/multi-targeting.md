@@ -6,13 +6,13 @@ Target framework selection is driven by consumer compatibility:
 
 | Layer | Target Frameworks |
 |---|---|
-| `Pug.Groups.Models` | `netstandard2.0;netcoreapp3.1;net5.0` |
-| `Pug.Groups.Common` | `netstandard2.0;netcoreapp3.1;net5.0` |
-| `Pug.Groups.Data.Common` | `net6.0;net8.0;net10.0` |
-| `Pug.Groups.Data.<Provider>` | `net6.0;net8.0;net10.0` |
-| `Pug.Groups` (impl) | `net6.0;net8.0;net10.0` |
-| `Pug.Groups.WebApi` | `net6.0;net8.0;net10.0` |
-| `Pug.Groups.DependencyInjection` | `net6.0;net8.0;net10.0` |
+| `<Org>.<Product>.Models` | `netstandard2.0;netcoreapp3.1;net5.0` |
+| `<Org>.<Product>.Common` | `netstandard2.0;netcoreapp3.1;net5.0` |
+| `<Org>.<Product>.Data.Common` | `net6.0;net8.0;net10.0` |
+| `<Org>.<Product>.Data.<Provider>` | `net6.0;net8.0;net10.0` |
+| `<Org>.<Product>` (impl) | `net6.0;net8.0;net10.0` |
+| `<Org>.<Product>.WebApi` | `net6.0;net8.0;net10.0` |
+| `<Org>.<Product>.DependencyInjection` | `net6.0;net8.0;net10.0` |
 
 ## Rules
 
