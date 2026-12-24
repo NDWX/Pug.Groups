@@ -6,7 +6,7 @@ using Pug.Application.Data;
 using Pug.Effable;
 using Pug.Groups.Common;
 using Pug.Groups.Models;
-using Pug.Groups.SQLiteData;
+using Pug.Groups.Data.SQLite;
 
 namespace Pug.Groups.Tests.Infrastructure;
 

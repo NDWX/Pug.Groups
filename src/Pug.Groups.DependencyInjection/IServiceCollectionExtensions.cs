@@ -1,9 +1,9 @@
-﻿using System;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Pug.Application.Data;
 using Pug.Application.Security;
+using Pug.Groups.Common;
 
-namespace Pug.Groups.Common
+namespace Pug.Groups.DependencyInjection
 {
 	public static class IServiceCollectionExtensions
 	{

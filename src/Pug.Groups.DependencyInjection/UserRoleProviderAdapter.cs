@@ -1,6 +1,6 @@
 ﻿using Pug.Application.Security;
 
-namespace Pug.Groups.Common;
+namespace Pug.Groups.DependencyInjection;
 
 internal class UserRoleProviderAdapter : IPrincipalRoleProvider
 {

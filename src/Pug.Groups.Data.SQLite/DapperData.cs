@@ -1,11 +1,10 @@
-using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using Pug.Application.Data;
 using Pug.Groups.Common;
 using static System.String;
 
-namespace Pug.Groups.SQLiteData
+namespace Pug.Groups.Data.SQLite
 {
 	public class DapperData : ApplicationData<IDataSession>
 	{

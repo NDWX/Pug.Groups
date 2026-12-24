@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using System.Data;
 using Dapper;
 using Pug.Application.Data;
 using Pug.Effable;
 using Pug.Groups.Common;
 using Pug.Groups.Models;
 
-namespace Pug.Groups.PostgresData
+namespace Pug.Groups.Data.Postgres
 {
 	public class DapperDataSession : ApplicationDataSession, IDataSession
 	{
