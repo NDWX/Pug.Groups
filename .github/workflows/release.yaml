@@ -21,6 +21,11 @@ jobs:
   build:
     name: Build and publish NuGet packages
     runs-on: ubuntu-latest
+    # Listing any permission removes all unlisted ones from GITHUB_TOKEN, so everything the job needs is listed.
+    permissions:
+      contents: read   # Check out the repository
+      packages: read   # Restore packages from the GitHub Packages feed
+      id-token: write  # Request the OIDC token that NuGet.org trusted publishing exchanges for an API key
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,11 +64,19 @@ jobs:
       - name: Create packages base folder
         run: mkdir packages
 
+      # Exchanges the job's OIDC token for a temporary NuGet.org API key. The key is valid for one hour, so this step
+      # runs after the build and tests, and all of the publish steps below share the one key.
+      - name: Log in to NuGet.org (trusted publishing)
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{vars.NUGET_USER}} # NuGet.org profile name, not an email address
+
       - name: Pack Models project
         run: dotnet pack --output ${{env.PackagesBaseFolder}} --nologo --configuration ${{env.BuildConfiguration}} ${{env.ModelsProject}}
 
       - name: Publish Models NuGet package to NuGet.org
-        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{secrets.NUGET_APIKEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Clear packages folder
         run: rm packages/*.nupkg
@@ -72,7 +85,7 @@ jobs:
         run: dotnet pack --output ${{env.PackagesBaseFolder}} --nologo --configuration ${{env.BuildConfiguration}} ${{env.CommonProject}}
 
       - name: Publish Common NuGet package to NuGet.org
-        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{secrets.NUGET_APIKEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Clear packages folder
         run: rm packages/*.nupkg
@@ -81,7 +94,7 @@ jobs:
         run: dotnet pack --output ${{env.PackagesBaseFolder}} --nologo --configuration ${{env.BuildConfiguration}} ${{env.WebApiProject}}
 
       - name: Publish WebApi NuGet package to NuGet.org
-        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{secrets.NUGET_APIKEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Clear packages folder
         run: rm packages/*.nupkg
@@ -90,7 +103,7 @@ jobs:
         run: dotnet pack --output ${{env.PackagesBaseFolder}} --nologo --configuration ${{env.BuildConfiguration}} ${{env.DataCommonProject}}
 
       - name: Publish Data Common NuGet package to NuGet.org
-        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{secrets.NUGET_APIKEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Clear packages folder
         run: rm packages/*.nupkg
@@ -99,7 +112,7 @@ jobs:
         run: dotnet pack --output ${{env.PackagesBaseFolder}} --nologo --configuration ${{env.BuildConfiguration}} ${{env.PostgresDataProject}}
 
       - name: Publish Postgres Data NuGet package to NuGet.org
-        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{secrets.NUGET_APIKEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Clear packages folder
         run: rm packages/*.nupkg
@@ -108,7 +121,7 @@ jobs:
         run: dotnet pack --output ${{env.PackagesBaseFolder}} --nologo --configuration ${{env.BuildConfiguration}} ${{env.MainProject}}
 
       - name: Publish Main NuGet package to NuGet.org
-        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{secrets.NUGET_APIKEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
 
       - name: Clear packages folder
         run: rm packages/*.nupkg
@@ -117,4 +130,4 @@ jobs:
         run: dotnet pack --output ${{env.PackagesBaseFolder}} --nologo --configuration ${{env.BuildConfiguration}} ${{env.DependencyInjectionProject}}
 
       - name: Publish Dependency Injection NuGet package to NuGet.org
-        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{secrets.NUGET_APIKEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push ${{env.PackagesBaseFolder}}/*.nupkg --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
